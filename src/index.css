@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Indo-Grill Color Palette */
+    --cream: 45 58% 91%;           /* #F8F1D6 - light backgrounds */
+    --tan: 35 43% 80%;             /* #E2CFB6 - secondary bg */
+    --turmeric: 38 73% 55%;        /* #E3A233 - primary accent */
+    --brick: 9 58% 33%;            /* #883223 - secondary accent */
+    --spice: 18 55% 22%;           /* #54291A - dark text/footer */
+    
+    --background: 45 58% 91%;
+    --foreground: 18 55% 22%;
+
+    --card: 35 43% 80%;
+    --card-foreground: 18 55% 22%;
+
+    --popover: 35 43% 80%;
+    --popover-foreground: 18 55% 22%;
+
+    --primary: 38 73% 55%;
+    --primary-foreground: 45 58% 91%;
+
+    --secondary: 9 58% 33%;
+    --secondary-foreground: 45 58% 91%;
+
+    --muted: 35 30% 70%;
+    --muted-foreground: 18 40% 40%;
+
+    --accent: 38 73% 55%;
+    --accent-foreground: 18 55% 22%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 45 58% 91%;
+
+    --border: 35 30% 75%;
+    --input: 35 30% 75%;
+    --ring: 38 73% 55%;
+
+    --radius: 0.75rem;
+    
+    /* Custom Indo-Grill tokens */
+    --glow: 38 73% 55%;
+    --smoke: 0 0% 20%;
+    --hero-overlay: 18 55% 22%;
+  }
+
+  .dark {
+    --background: 18 55% 22%;
+    --foreground: 45 58% 91%;
+
+    --card: 18 50% 18%;
+    --card-foreground: 45 58% 91%;
+
+    --popover: 18 50% 18%;
+    --popover-foreground: 45 58% 91%;
+
+    --primary: 38 73% 55%;
+    --primary-foreground: 18 55% 22%;
+
+    --secondary: 9 58% 33%;
+    --secondary-foreground: 45 58% 91%;
+
+    --muted: 18 40% 30%;
+    --muted-foreground: 35 30% 70%;
+
+    --accent: 38 73% 55%;
+    --accent-foreground: 45 58% 91%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 45 58% 91%;
+
+    --border: 18 40% 30%;
+    --input: 18 40% 30%;
+    --ring: 38 73% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--glow) / 0.5), 0 0 40px hsl(var(--glow) / 0.3);
+  }
+  
+  .glow-sm {
+    box-shadow: 0 0 15px hsl(var(--glow) / 0.4);
+  }
+  
+  .glow-md {
+    box-shadow: 0 0 25px hsl(var(--glow) / 0.5), 0 0 50px hsl(var(--glow) / 0.2);
+  }
+  
+  .nav-blur {
+    backdrop-filter: blur(12px);
+    background: hsl(var(--background) / 0.8);
+  }
+  
+  .smoke-overlay {
+    background: linear-gradient(180deg, 
+      hsl(var(--smoke) / 0.6) 0%, 
+      hsl(var(--smoke) / 0.3) 50%, 
+      hsl(var(--smoke) / 0.7) 100%
+    );
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) translateX(0) scale(1);
+    }
+    33% {
+      transform: translateY(-20px) translateX(10px) scale(1.05);
+    }
+    66% {
+      transform: translateY(-10px) translateX(-10px) scale(0.95);
+    }
+  }
+}
